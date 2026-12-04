@@ -52,9 +52,9 @@ function model(g){
 }
 function resultBar(u,k,total){
  if(!u.checked[k])return '';
- let n=0;if(k==='purposes')n=u.purposes.filter((x,i)=>x===i).length;
- if(k==='links')n=u.links.filter((x,i)=>x===get().links[i].answer).length;
- if(k==='sort')n=u.sort.filter((x,i)=>x===get().sort[i][1]).length;
+ let n=0;if(k==='purposes')n=u.purposes.slice(1).filter((x,i)=>x===i+1).length;
+ if(k==='links')n=u.links.slice(1).filter((x,i)=>x===get().links[i+1].answer).length;
+ if(k==='sort')n=u.sort.slice(1).filter((x,i)=>x===get().sort[i+1][1]).length;
  const ok=n===total;
  return '<div class="result-bar '+(ok?'good':'partial')+'" role="status"><strong>'+(ok?'✓ All correct!':n+' of '+total+' correct')+'</strong><span>'+(ok?'Great work. Move on to the next exercise.':'Check the explanations below and correct any mistakes. You can try again.')+'</span></div>';
 }
@@ -64,21 +64,24 @@ function dropdown(g,u,i){
  return '<label class="purpose-row"><span class="purpose-id">P'+(i+1)+'</span><span class="purpose-question">What is this paragraph doing?</span><select data-kind="purpose" data-index="'+i+'" aria-label="Function of paragraph '+(i+1)+'"><option value="">Choose a purpose…</option>'+list.map(j=>'<option value="'+j+'" '+(u.purposes[i]===j?'selected':'')+'>'+escapeHTML(g.purposes[j])+'</option>').join('')+'</select>'+(u.checked.purposes?'<small class="row-hint '+(u.purposes[i]===i?'correct-answer':'wrong-answer')+'">'+(u.purposes[i]===i?'✓ Correct':'Correct purpose: '+escapeHTML(g.purposes[i]))+'</small>':'')+'</label>';
 }
 function exerciseOne(g,u){
- return '<section class="work-section" id="exercise1">'+sectionHead('02','Exercise 1 · Understand the structure','Look at P1–P4 in the model above. Choose the function of each paragraph.')+'<div class="exercise-content"><div class="instruction-example"><strong>EXAMPLE</strong> In an essay, the introduction presents the issue. It does not list all the advantages yet.</div><div class="exercise-fields">'+g.paragraphs.map((p,i)=>dropdown(g,u,i)).join('')+'</div>'+resultBar(u,'purposes',4)+'<button class="check-button" data-action="check" data-exercise="purposes">Check Exercise 1 →</button></div></section>';
+ return '<section class="work-section" id="exercise1">'+sectionHead('02','Exercise 1 · Understand the structure','Read P1–P4 in the model. The first answer is done for you. Match P2, P3 and P4 to their functions.')+'<div class="exercise-content"><div class="instruction-example"><strong>WORKED EXAMPLE · P1</strong> '+escapeHTML(g.purposes[0])+'</div><div class="exercise-fields">'+g.paragraphs.slice(1).map((p,i)=>dropdown(g,u,i+1)).join('')+'</div>'+resultBar(u,'purposes',3)+'<button class="check-button" data-action="check" data-exercise="purposes">Check Exercise 1 →</button></div></section>';
 }
 function phraseRow(g,u,item,i){
  const selected=u.links[i];
  return '<div class="phrase-task"><div class="phrase-id">'+(i+1)+'</div><div class="phrase-content"><p>'+escapeHTML(item.sentence)+'</p><div class="option-choices">'+item.options.map((x,j)=>'<button data-action="choose" data-exercise="links" data-index="'+i+'" data-value="'+j+'" aria-pressed="'+(selected===j)+'" class="option '+(selected===j?'selected':'')+'">'+escapeHTML(x)+'</button>').join('')+'</div>'+(u.checked.links?'<div class="answer-reason '+(selected===item.answer?'valid':'invalid')+'">'+(selected===item.answer?'✓ Correct. ':'Suggested answer: '+escapeHTML(item.options[item.answer])+'. ')+escapeHTML(item.why)+'</div>':'')+'</div></div>';
 }
 function exerciseTwo(g,u){
- return '<section class="work-section" id="exercise2">'+sectionHead('03','Exercise 2 · Practise useful language','Complete the three sentences. Choose ONE word or phrase for each gap.')+'<div class="exercise-content"><div class="instruction-example"><strong>EXAMPLE</strong> “Moreover” adds another point. “On the other hand” introduces a contrast.</div>'+g.links.map((item,i)=>phraseRow(g,u,item,i)).join('')+resultBar(u,'links',3)+'<button class="check-button" data-action="check" data-exercise="links">Check Exercise 2 →</button></div></section>';
+ const first=g.links[0];
+ const solved=first.sentence.replace('___',first.options[first.answer]);
+ return '<section class="work-section" id="exercise2">'+sectionHead('03','Exercise 2 · Practise useful language','Choose the correct word or phrase for the two remaining sentences.')+'<div class="exercise-content"><div class="instruction-example"><strong>WORKED EXAMPLE · 1</strong> '+escapeHTML(solved)+'<p class="worked-explain">'+escapeHTML(first.why)+'</p></div>'+g.links.slice(1).map((item,i)=>phraseRow(g,u,item,i+1)).join('')+resultBar(u,'links',2)+'<button class="check-button" data-action="check" data-exercise="links">Check Exercise 2 →</button></div></section>';
 }
 function classifyRow(g,u,item,i){
  const selected=u.sort[i],correct=item[1];
  return '<div class="classify-row"><div class="classify-content"><span class="classify-no">'+(i+1)+'</span><p>'+escapeHTML(item[0])+'</p></div><div class="classify-buttons">'+g.categories.map((cat,j)=>'<button data-action="choose" data-exercise="sort" data-index="'+i+'" data-value="'+j+'" aria-pressed="'+(selected===j)+'" class="option '+(selected===j?'selected':'')+'">'+escapeHTML(cat)+'</button>').join('')+'</div>'+(u.checked.sort?'<small class="row-hint '+(selected===correct?'correct-answer':'wrong-answer')+'">'+(selected===correct?'✓ Correct':'Correct category: '+escapeHTML(g.categories[correct]))+'</small>':'')+'</div>';
 }
 function exerciseThree(g,u){
- return '<section class="work-section" id="exercise3">'+sectionHead('04','Exercise 3 · Sort the ideas','Read each sentence. Decide which category it belongs to.')+'<div class="exercise-content"><div class="instruction-example"><strong>EXAMPLE</strong> Read the whole sentence and decide what its main purpose is. Then click one of the two categories.</div>'+g.sort.map((x,i)=>classifyRow(g,u,x,i)).join('')+resultBar(u,'sort',4)+'<button class="check-button" data-action="check" data-exercise="sort">Check Exercise 3 →</button></div></section>';
+ const first=g.sort[0];
+ return '<section class="work-section" id="exercise3">'+sectionHead('04','Exercise 3 · Sort the ideas','Read each sentence and decide which of the two categories it belongs to. The first answer is done for you.')+'<div class="exercise-content"><div class="instruction-example"><strong>WORKED EXAMPLE · 1</strong> '+escapeHTML(first[0])+' <span class="example-category">→ '+escapeHTML(g.categories[first[1]])+'</span></div>'+g.sort.slice(1).map((x,i)=>classifyRow(g,u,x,i+1)).join('')+resultBar(u,'sort',3)+'<button class="check-button" data-action="check" data-exercise="sort">Check Exercise 3 →</button></div></section>';
 }
 function planning(g,u){
  return '<section class="work-section" id="plan">'+sectionHead('05','Plan your writing','Now switch to your OWN writing task. Write brief notes for each paragraph before writing complete sentences.')+'<div class="plan-content"><div class="plan-help"><strong>Example plan</strong><span>Short notes are enough. You do not need to write full paragraphs here.</span></div>'+g.planPrompts.map((prompt,i)=>'<div class="plan-row"><span class="plan-number">P'+(i+1)+'</span><div class="plan-text"><label for="plan-'+i+'">'+escapeHTML(prompt)+'</label><p class="plan-example"><strong>Example note:</strong> '+escapeHTML(g.planExamples[i])+'</p><textarea id="plan-'+i+'" data-kind="plan" data-index="'+i+'" rows="2" placeholder="Type your own notes…">'+escapeHTML(u.plans[i])+'</textarea></div></div>').join('')+'<p class="save-hint">Your notes are saved automatically in this browser.</p></div></section>';
