@@ -111,7 +111,8 @@ window.C1_WORKBOOK=[
       "A video montage: guests liked hearing from former students.",
       "The speeches took longer than expected, which caused delays.",
       "Appoint a timekeeper; test the equipment before the event."
-    ]
+    ],
+    "accent": "#6686B5"
   },
   {
     "id": "proposal",
@@ -224,7 +225,8 @@ window.C1_WORKBOOK=[
       "Visit a science museum: connect theory to real-life applications.",
       "Arrange student-led demonstrations: practise teamwork and communication.",
       "Recommend a realistic timetable and a manageable budget."
-    ]
+    ],
+    "accent": "#9876AF"
   },
   {
     "id": "formal",
@@ -337,7 +339,8 @@ window.C1_WORKBOOK=[
       "Agencies provide tailored vacancy advice, which online listings may lack.",
       "Agencies offer interview practice and constructive feedback.",
       "Summarise the benefits and close with Yours faithfully."
-    ]
+    ],
+    "accent": "#B27973"
   },
   {
     "id": "opinion",
@@ -450,7 +453,8 @@ window.C1_WORKBOOK=[
       "Advertising: repeated edited images influence perceptions of a normal appearance.",
       "Social acceptance: pressure to fit into friendship or work groups.",
       "Choose advertising as more influential because of its broader reach."
-    ]
+    ],
+    "accent": "#6E976D"
   },
   {
     "id": "report",
@@ -563,7 +567,8 @@ window.C1_WORKBOOK=[
       "Cause: rising rent plus insecure jobs; explain how they interact.",
       "Consequence: loss of accommodation may make employment harder.",
       "Action: early rent advice and improved temporary accommodation."
-    ]
+    ],
+    "accent": "#468F94"
   },
   {
     "id": "essay",
@@ -676,7 +681,8 @@ window.C1_WORKBOOK=[
       "Advantages: broad choice; convenient price comparison; support each with a reason.",
       "Disadvantages: inability to inspect goods; delivery costs; support each.",
       "Balance flexibility against the risks and avoid introducing a new argument."
-    ]
+    ],
+    "accent": "#7A64B5"
   },
   {
     "id": "narrative",
@@ -789,7 +795,8 @@ window.C1_WORKBOOK=[
       "Introduce the storm and show a concrete difficulty.",
       "Build suspense: a lost path, failing phone or unexpected sound.",
       "Explain the rescue and describe the narrator's sense of relief."
-    ]
+    ],
+    "accent": "#658BA5"
   },
   {
     "id": "review",
@@ -902,6 +909,7 @@ window.C1_WORKBOOK=[
       "Strong performance: explain how it makes the characters believable.",
       "A limitation: pacing slows down halfway through.",
       "Recommend it to audiences who enjoy thoughtful character dramas."
-    ]
+    ],
+    "accent": "#AF8A50"
   }
 ];
