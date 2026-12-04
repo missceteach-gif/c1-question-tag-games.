@@ -118,7 +118,7 @@ window.ONSCREEN_MODULES=[
         "tag": "PRACTISE THE EXPRESSION",
         "prompt": "Complete the natural suggestion.",
         "prefix": "Have you thought",
-        "suffix": "of asking a few former students to record short messages?",
+        "suffix": "asking a few former students to record short messages?",
         "expected": "about",
         "hint": "One preposition, beginning with a.",
         "why": "Have you thought about + -ing is an idiomatic way to offer an idea.",
