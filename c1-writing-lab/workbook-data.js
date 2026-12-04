@@ -105,6 +105,12 @@ window.C1_WORKBOOK=[
       "I give at least two practical suggestions.",
       "My tone is warm and informal.",
       "I use paragraphs and finish naturally."
+    ],
+    "planExamples": [
+      "Friendly opening: ‘Thanks for writing — happy to help!’",
+      "A video montage: guests liked hearing from former students.",
+      "The speeches took longer than expected, which caused delays.",
+      "Appoint a timekeeper; test the equipment before the event."
     ]
   },
   {
@@ -212,6 +218,12 @@ window.C1_WORKBOOK=[
       "Every suggestion has a clear benefit.",
       "The register is consistently formal.",
       "I make a practical final recommendation."
+    ],
+    "planExamples": [
+      "Aim: recommend affordable activities for Science and Technology Week.",
+      "Visit a science museum: connect theory to real-life applications.",
+      "Arrange student-led demonstrations: practise teamwork and communication.",
+      "Recommend a realistic timetable and a manageable budget."
     ]
   },
   {
@@ -319,6 +331,12 @@ window.C1_WORKBOOK=[
       "My two main arguments have supporting examples.",
       "My register is consistently formal.",
       "I use a suitable greeting and closing."
+    ],
+    "planExamples": [
+      "Dear Sir/Madam; refer to the article and express disagreement politely.",
+      "Agencies provide tailored vacancy advice, which online listings may lack.",
+      "Agencies offer interview practice and constructive feedback.",
+      "Summarise the benefits and close with Yours faithfully."
     ]
   },
   {
@@ -426,6 +444,12 @@ window.C1_WORKBOOK=[
       "I compare the factors rather than merely describing them.",
       "My conclusion states which factor matters more.",
       "My register and linking devices are appropriate."
+    ],
+    "planExamples": [
+      "Introduce advertising and social acceptance as the two factors.",
+      "Advertising: repeated edited images influence perceptions of a normal appearance.",
+      "Social acceptance: pressure to fit into friendship or work groups.",
+      "Choose advertising as more influential because of its broader reach."
     ]
   },
   {
@@ -533,6 +557,12 @@ window.C1_WORKBOOK=[
       "I avoid unsupported statistics or overgeneralisation.",
       "My recommendations address the findings.",
       "The tone is objective and formal."
+    ],
+    "planExamples": [
+      "Purpose: identify causes of homelessness and suggest support measures.",
+      "Cause: rising rent plus insecure jobs; explain how they interact.",
+      "Consequence: loss of accommodation may make employment harder.",
+      "Action: early rent advice and improved temporary accommodation."
     ]
   },
   {
@@ -640,6 +670,12 @@ window.C1_WORKBOOK=[
       "Paragraph 3 contains disadvantages, not advantages.",
       "I support my arguments with reasons or examples.",
       "My conclusion summarises both sides without new arguments."
+    ],
+    "planExamples": [
+      "Introduce the popularity of online shopping without taking sides.",
+      "Advantages: broad choice; convenient price comparison; support each with a reason.",
+      "Disadvantages: inability to inspect goods; delivery costs; support each.",
+      "Balance flexibility against the risks and avoid introducing a new argument."
     ]
   },
   {
@@ -747,6 +783,12 @@ window.C1_WORKBOOK=[
       "I include specific sensory details.",
       "There is a clear turning point.",
       "The ending resolves the problem and reflects on it."
+    ],
+    "planExamples": [
+      "Set the scene: time, place, companions and earlier events.",
+      "Introduce the storm and show a concrete difficulty.",
+      "Build suspense: a lost path, failing phone or unexpected sound.",
+      "Explain the rescue and describe the narrator's sense of relief."
     ]
   },
   {
@@ -854,6 +896,12 @@ window.C1_WORKBOOK=[
       "I use precise descriptive vocabulary.",
       "I acknowledge a limitation or a balanced perspective.",
       "I explain who should watch the film and why."
+    ],
+    "planExamples": [
+      "Film title, genre and premise, without spoilers.",
+      "Strong performance: explain how it makes the characters believable.",
+      "A limitation: pacing slows down halfway through.",
+      "Recommend it to audiences who enjoy thoughtful character dramas."
     ]
   }
 ];
