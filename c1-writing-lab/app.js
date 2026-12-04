@@ -3,11 +3,12 @@
 'use strict';
 var DATA=window.ONSCREEN_MODULES||[];
 var BOOK=window.ONSCREEN_BOOK||{};
+var REFERENCES=window.ONSCREEN_REFERENCES||{};
 var STORAGE='mc-onscreen-writing-lab-v1';
 var db={solved:{},drafts:{}};
 try{var parsed=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(parsed&&typeof parsed==='object'){db.solved=parsed.solved||{};db.drafts=parsed.drafts||{}}}catch(e){}
 var app=document.getElementById('app');
-var state={id:null,stage:0,quiz:0,selected:null,typed:'',checked:null,order:[2,0,3,1],source:false,checklist:false,toast:''};
+var state={id:null,stage:0,quiz:0,selected:null,typed:'',checked:null,order:[2,0,3,1],source:false,checklist:false,toast:'',guide:false};
 var STAGES=[['Explore','Comprende'],['Analyse','Analiza'],['Language','Practica'],['Structure','Organiza'],['Write','Escribe']];
 var STARTS=[0,2,5];
 var COUNTS=[2,3,3];
@@ -18,16 +19,16 @@ function byId(id){for(var i=0;i<DATA.length;i++){if(DATA[i].id===id)return DATA[
 function current(){return byId(state.id)}
 function mark(k){db.solved[state.id+':'+k]=true;store()}
 function completed(g){var n=0;for(var i=0;i<8;i++){if(db.solved[g.id+':q'+i])n++}if(db.solved[g.id+':order'])n++;return n}
-function setRoute(id,stage,quiz){var hash=id?'#/'+id+'/'+(stage||0)+'/'+(quiz||0):'#home';if(location.hash===hash){loadRoute()}else location.hash=hash;window.scrollTo({top:0,behavior:'smooth'})}
-function loadRoute(){var h=location.hash;var m=h.match(/^#\/([a-z]+)\/([0-4])\/([0-9]+)$/);state.id=m&&byId(m[1])?m[1]:null;state.stage=m?Number(m[2]):0;state.quiz=m?Number(m[3]):0;state.quiz=Math.max(0,Math.min(state.quiz,COUNTS[state.stage]!==undefined?COUNTS[state.stage]-1:0));state.selected=null;state.typed='';state.checked=null;state.order=[2,0,3,1];state.source=false;state.checklist=false;state.toast='';render()}
+function setRoute(id,stage,quiz){var hash=id?'#/'+id+'/'+(stage==='guide'?'guide':(stage||0)+'/'+(quiz||0)):'#home';if(location.hash===hash){loadRoute()}else location.hash=hash;window.scrollTo({top:0,behavior:'smooth'})}
+function loadRoute(){var h=location.hash;var m=h.match(/^#\/([a-z]+)\/([0-4])\/([0-9]+)$/);var guide=h.match(/^#\/([a-z]+)\/guide$/);var id=m?m[1]:(guide?guide[1]:null);state.id=id&&byId(id)?id:null;state.guide=!!(guide&&state.id);state.stage=m?Number(m[2]):0;state.quiz=m?Number(m[3]):0;state.quiz=Math.max(0,Math.min(state.quiz,COUNTS[state.stage]!==undefined?COUNTS[state.stage]-1:0));state.selected=null;state.typed='';state.checked=null;state.order=[2,0,3,1];state.source=false;state.checklist=false;state.toast='';render()}
 function home(){
 var cards=DATA.map(function(g){return '<button class="genre-card" data-action="open" data-id="'+g.id+'" style="--card-accent:'+g.accent+';--card-pale:'+g.pale+'"><div class="card-top"><span>MODULE '+g.code+' · PAGES '+g.pages+'</span><span class="card-symbol">'+esc(g.symbol)+'</span></div><h3 class="card-title">'+esc(g.name)+'</h3><p class="card-sub">'+esc(g.subtitle)+'</p><div class="card-foot"><span>'+completed(g)+'/9 practice tasks completed</span><span class="pill-arrow">›</span></div></button>'}).join('');
 return '<main class="container"><section class="hero"><div><div class="eyebrow">On Screen C1 · Writing workshop</div><h1>The book.<br><i>Reimagined.</i></h1><p class="desc">Las actividades de writing de <strong>On Screen C1</strong>, adaptadas paso a paso: analiza la consigna, estudia el modelo, practica el lenguaje y escribe tu propia versión.</p><div class="hero-row"><button class="primary" data-action="scroll">Elegir unidad →</button><button class="secondary" data-action="showbook">Consultar el libro original</button></div></div><div class="hero-art" aria-hidden="true"><div class="sheet"><b>Write<br>with purpose.</b><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div><div class="hero-number">8</div><span class="seal">8 modules · 1F–8F<br>One writing studio</span></div></section><section id="module-grid"><div class="section-head"><div><div class="eyebrow">The writing collection</div><h2>Start with your book.</h2></div><p>Elige la unidad que estás trabajando. Todos los retos están contextualizados en la sección original del libro.</p></div><div class="cards">'+cards+'</div></section><section class="flow"><div class="section-head"><div><div class="eyebrow">A guided path</div><h2>From the rubric to your text.</h2></div></div><div class="flow-list">'+[['01','Understand','Identifica destinatario, propósito y contenido obligatorio.'],['02','Analyse','Reconoce qué hace eficaz un modelo de texto.'],['03','Practise','Elige y completa el lenguaje útil de esa unidad.'],['04','Write','Ordena las ideas y redacta con una guía.']].map(function(a){return '<div class="flow-item"><span class="num">'+a[0]+'</span><div><h3>'+a[1]+'</h3><p>'+a[2]+'</p></div></div>'}).join('')+'</div></section></main>'
 }
 function flag(g){return 'style="--accent:'+g.accent+';--pale:'+g.pale+'"'}
 function bar(g){var n=completed(g);return '<div class="progress-wrap"><small>Learning progress</small><strong>'+n+' / 9</strong><div class="track" role="progressbar" aria-valuenow="'+n+'" aria-valuemax="9"><span style="width:'+(100*n/9)+'%"></span></div></div>'}
-function stepTabs(){return '<nav class="stages" aria-label="Writing practice stages">'+STAGES.map(function(a,i){return '<button class="stage '+(i===state.stage?'current':'')+'" data-action="stage" data-stage="'+i+'" '+(i===state.stage?'aria-current="step"':'')+'><span>'+(i+1)+'</span>'+a[1]+'</button>'}).join('')+'</nav>'}
-function rail(g){return '<aside class="rail"><div class="eyebrow">Your writing coach</div><h3>Keep it focused.</h3><p>'+esc(g.coach)+'</p><details><summary>Useful language bank</summary><ul>'+g.bank.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details><details><summary>Writing structure</summary><ol>'+g.outline.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></details><div style="border-top:1px solid #D7D1E6;margin-top:19px;padding-top:16px"><strong style="font-size:13px">📖 On Screen · '+g.code+'</strong><p>Student’s Book, pp. '+g.pages+'</p><button class="mini" data-action="showbook">Abrir PDF original ↗</button><p><small>El PDF se abre desde tu Drive. Los alumnos necesitarán tener permiso para acceder.</small></p></div></aside>'}
+function stepTabs(){return '<nav class="stages" aria-label="Writing practice stages"><button class="stage '+(state.guide?'current':'')+'" data-action="guide" '+(state.guide?'aria-current="step"':'')+'><span>✦</span>Visual guide</button>'+STAGES.map(function(a,i){return '<button class="stage '+(!state.guide&&i===state.stage?'current':'')+'" data-action="stage" data-stage="'+i+'" '+(!state.guide&&i===state.stage?'aria-current="step"':'')+'><span>'+(i+1)+'</span>'+a[1]+'</button>'}).join('')+'</nav>'}
+function rail(g){return '<aside class="rail"><div class="eyebrow">Your writing coach</div><h3>Keep it focused.</h3><p>'+esc(g.coach)+'</p><button class="mini guide-rail-link" data-action="guide">✦ Ver reference cards</button><details><summary>Useful language bank</summary><ul>'+g.bank.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details><details><summary>Writing structure</summary><ol>'+g.outline.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></details><div style="border-top:1px solid #D7D1E6;margin-top:19px;padding-top:16px"><strong style="font-size:13px">📖 On Screen · '+g.code+'</strong><p>Student’s Book, pp. '+g.pages+'</p><button class="mini" data-action="showbook">Abrir PDF original ↗</button><p><small>El PDF se abre desde tu Drive. Los alumnos necesitarán tener permiso para acceder.</small></p></div></aside>'}
 function facts(g){return '<div class="fact-row">'+[['READER',g.reader],['PURPOSE',g.purpose],['REGISTER',g.register]].map(function(a){return '<div class="fact"><small>'+a[0]+'</small><strong>'+esc(a[1])+'</strong></div>'}).join('')+'</div>'}
 function info(g){return '<div class="instruction">'+esc(g.intro)+'</div>'}
 function qCounter(count,q){return '<div class="qcounter">'+Array.from({length:count},function(_,i){return '<span class="'+(i===q?'current':i<q?'done':'')+'"></span>'}).join('')+'<strong>Question '+(q+1)+' of '+count+'</strong></div>'}
@@ -61,9 +62,34 @@ function bookDialog(g){
 var pages=g?g.pages:'See sections 1F–8F';
 return '<div class="book-panel" data-action="closearea"><section class="book-dialog" role="dialog" aria-modal="true" aria-label="On Screen original textbook PDF"><div class="dialog-head"><div><h2>Original textbook · On Screen C1</h2><p>'+esc(g?g.code+' · Student’s Book, pp. '+pages:'Student’s Book · Writing sections 1F–8F')+'</p></div><button data-action="closebook" aria-label="Close book viewer">✕ Close</button></div><iframe loading="lazy" src="'+esc(BOOK.embed)+'" title="Original On Screen C1 Student Book PDF"></iframe><div class="book-bottom"><a href="'+esc(BOOK.url)+'" target="_blank" rel="noopener noreferrer">↗ Open original PDF in Google Drive</a><span>Desplázate hasta las páginas '+esc(pages)+'. Solo podrán verlo las cuentas con permiso sobre el archivo.</span></div></section></div>'
 }
+
+function marked(text,phrase){
+var safe=esc(text),key=esc(phrase||'');
+if(!key||safe.indexOf(key)<0)return safe;
+return safe.replace(key,'<mark class="model-highlight">'+key+'</mark>');
+}
+function referenceGuide(g){
+var r=REFERENCES[g.id];
+if(!r)return '<section class="worksheet"><h2>Reference cards</h2><p>Reference cards are unavailable.</p><button class="primary" data-action="stage" data-stage="0">Start practice →</button></section>';
+var sample=r.text.map(function(p,i){
+return '<section class="sample-paragraph"><div class="sample-note">'+esc(p.label)+'</div><p>'+marked(p.text,p.highlight)+'</p></section>';
+}).join('');
+var diagram=g.outline.map(function(item,i){return '<div class="diagram-row"><span class="diagram-number">'+String(i+1).padStart(2,'0')+'</span><span class="diagram-line"></span><strong>'+esc(item)+'</strong></div>'}).join('');
+var bank=g.bank.map(function(item,i){return '<div class="phrase-line"><span>'+(i+1<10?'0'+(i+1):i+1)+'</span><strong>'+esc(item)+'</strong></div>'}).join('');
+var checks=g.checks.map(function(item){return '<li><span class="check-ring">✓</span><span>'+esc(item)+'</span></li>'}).join('');
+return '<div class="ref-screen"><header class="reference-intro"><div><div class="eyebrow">01 / Visual reference guide</div><h2>See the writing.<br><em>Then write yours.</em></h2><p>Una referencia visual antes de empezar. Cinco tarjetas, un ejemplo creado para esta práctica y un camino claro hacia el writing final.</p></div><div class="reference-meta"><div class="ref-stamp">C1.2</div><span>ON SCREEN · '+esc(g.code)+'</span><small>Student’s Book pp. '+esc(g.pages)+'</small></div></header>'
++'<div class="reference-fact">'+facts(g)+'</div>'
++'<div class="ref-main-grid"><article class="reference-paper-card"><div class="ref-card-topline"><span>01 — MODEL ANATOMY</span><span>✦ ORIGINAL EXAMPLE</span></div><div class="reference-sheet"><div class="paper-top"><span class="paper-dots"><i></i><i></i><i></i></span><strong>'+esc(r.type)+'</strong><span>01 / 04</span></div><div class="paper-inside"><small>ILLUSTRATIVE EXTRACT · NOT A FULL EXAM ANSWER</small><h3>'+esc(r.title)+'</h3>'+sample+'<div class="paper-footer"><span>MISS C · WRITING STUDIO</span><span>'+esc(g.code)+' · '+esc(g.pages)+'</span></div></div></div><div class="paper-caption">Original teaching mock-up · expressions are highlighted to show their function.</div></article>'
++'<article class="ref-side-structure"><div class="ref-number">02 — STRUCTURE CARD</div><span class="ref-glyph">↳</span><h3>The paragraph map.</h3><p>Follow this route to keep your writing clear and organised.</p><div class="diagram">'+diagram+'</div><div class="mini-rule"><strong>Reader</strong><span>'+esc(g.reader)+'</span></div><div class="mini-rule"><strong>Register</strong><span>'+esc(g.register)+'</span></div></article></div>'
++'<div class="ref-cards-grid"><article class="ref-card ref-vocab"><div class="ref-number">03 — USEFUL LANGUAGE</div><span class="ref-glyph">“</span><h3>Say it like C1.</h3><p>Useful expressions for this text type.</p><div class="phrases">'+bank+'</div></article>'
++'<article class="ref-card ref-checklist"><div class="ref-number">04 — FINAL CHECKLIST</div><span class="ref-glyph">✓</span><h3>Before you submit.</h3><p>Five things that make your writing more effective.</p><ul class="reference-checks">'+checks+'</ul></article>'
++'<article class="ref-card ref-tip"><div class="ref-number">05 — EXAM TIP</div><span class="ref-glyph">↗</span><h3>Upgrade your answer.</h3><p><strong>Watch out for:</strong> '+esc(r.mistake)+'</p><div class="bad-example"><small>TOO BASIC / NOT QUITE RIGHT</small><span>'+esc(r.weak)+'</span></div><div class="good-example"><small>BETTER C1 CHOICE</small><span>'+esc(r.strong)+'</span></div><p class="tip-rule">'+esc(r.remedy)+'</p></article></div>'
++'<div class="ref-end"><div><strong>Ready to put this into practice?</strong><span>'+esc(g.intro)+'</span></div><div class="ref-actions"><button class="secondary" data-action="showbook">Open book PDF ↗</button><button class="primary" data-action="stage" data-stage="0">Start guided practice →</button></div></div></div>';
+}
+
 function lab(g){
-var stageHtml=state.stage===4?drafting(g):state.stage===3?structure(g):question(g);
-return '<main class="container lab" '+flag(g)+'><button class="back" data-action="home">← &nbsp; Back to all writing units</button><div class="lab-head"><div><span class="chapter">On Screen C1 · '+g.code+' · Student’s Book pp. '+g.pages+'</span><h1>'+esc(g.name)+'<em>.</em></h1><p>'+esc(g.subtitle)+'</p></div>'+bar(g)+'</div>'+stepTabs()+'<div class="lab-cols"><section class="worksheet" aria-live="polite">'+stageHtml+'</section>'+rail(g)+'</div></main>'
+var stageHtml=state.guide?referenceGuide(g):state.stage===4?drafting(g):state.stage===3?structure(g):question(g);
+return '<main class="container lab" '+flag(g)+'><button class="back" data-action="home">← &nbsp; Back to all writing units</button><div class="lab-head"><div><span class="chapter">On Screen C1 · '+g.code+' · Student’s Book pp. '+g.pages+'</span><h1>'+esc(g.name)+'<em>.</em></h1><p>'+esc(g.subtitle)+'</p></div>'+bar(g)+'</div>'+stepTabs()+(state.guide?'<div class="reference-full">'+stageHtml+'</div>':'<div class="lab-cols"><section class="worksheet" aria-live="polite">'+stageHtml+'</section>'+rail(g)+'</div>')+'</main>'
 }
 function render(){
 var g=current();
@@ -92,7 +118,8 @@ app.addEventListener('click',function(ev){
 var b=ev.target.closest('[data-action]');if(!b)return;
 var a=b.dataset.action;
 if(a==='scroll'){var el=document.getElementById('module-grid');if(el)el.scrollIntoView({behavior:'smooth'});return}
-if(a==='open'){setRoute(b.dataset.id,0,0);return}
+if(a==='open'){setRoute(b.dataset.id,'guide');return}
+if(a==='guide'){setRoute(state.id,'guide');return}
 if(a==='home'){setRoute(null);return}
 if(a==='stage'){setRoute(state.id,+b.dataset.stage,0);return}
 if(a==='select'){state.selected=+b.dataset.i;state.checked=null;render();return}
