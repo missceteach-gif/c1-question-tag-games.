@@ -12,6 +12,7 @@ const STEPS=['Read the task','Study a model','Practise language','Put it in orde
 const startAt=[0,2,5];
 const stepLengths=[2,3,3];
 const state={id:null,step:0,q:0,guide:false,selected:-1,typed:'',feedback:null,tries:0,order:[2,0,3,1],showChecklist:false,message:''};
+let returnTo={id:null,step:0,q:0};
 const E=s=>String(s===undefined||s===null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=s=>String(s||'').toLowerCase().replace(/[‘’]/g,"'").normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const get=id=>chapters.find(g=>g.id===id);
@@ -33,7 +34,7 @@ function parse(){
   render();
 }
 function home(){
- const cards=chapters.map(g=>'<button class="unit-card" data-action="open" data-id="'+g.id+'" style="--unit:'+g.accent+';--soft:'+g.pale+'" aria-label="Start '+E(g.name)+'"><div class="unit-header"><span class="unit-num">'+g.code+'</span><span class="unit-symbol">'+E(g.symbol)+'</span></div><h3>'+E(g.name)+'</h3><p>'+E(g.subtitle)+'</p><div class="unit-foot"><span>'+score(g)+' of 9 activities completed</span><strong>Start lesson <span aria-hidden="true">→</span></strong></div></button>').join('');
+ const cards=chapters.map(g=>'<button class="unit-card" data-action="open" data-id="'+g.id+'" style="--unit:'+g.accent+';--soft:'+g.pale+'" aria-label="Start '+E(g.name)+'"><div class="unit-header"><span class="unit-num">'+g.code+'</span><span class="unit-symbol">'+E(g.symbol)+'</span></div><h3>'+E(g.name)+'</h3><p>'+E(g.subtitle)+'</p><div class="unit-foot"><span>'+score(g)+' of 9 self-check tasks solved</span><strong>Start lesson <span aria-hidden="true">→</span></strong></div></button>').join('');
  return '<main class="site container"><section class="intro"><div class="kicker">ON SCREEN C1 · WRITING PRACTICE</div><h1>Learn to write.<br><em>One step at a time.</em></h1><p>Choose your writing type. Every lesson works like a textbook exercise: read an example, try one activity, check your answer and continue.</p><div class="intro-steps"><span><b>1</b> Read the example</span><span><b>2</b> Answer the question</span><span><b>3</b> Check and continue</span></div></section><section class="unit-section" id="units"><div class="section-top"><div><div class="kicker">CHOOSE YOUR UNIT</div><h2>Which text are you practising?</h2></div><p>Eight types of C1 writing, from informal emails to reviews. Select one to begin.</p></div><div class="unit-grid">'+cards+'</div></section></main>'
 }
 function stepper(){return '<nav class="stepper" aria-label="Writing lesson steps">'+STEPS.map((s,i)=>'<button data-action="step" data-step="'+i+'" class="step-button '+(!state.guide&&state.step===i?'active':'')+'" '+(!state.guide&&state.step===i?'aria-current="step"':'')+'><span class="step-number">'+(i+1)+'</span><span>'+E(s)+'</span></button>').join('')+'</nav>'}
@@ -60,7 +61,7 @@ function question(g){
  const idx=startAt[state.step]+state.q,t=g.tasks[idx],num=state.q+1,n=stepLengths[state.step];
  let h='<section class="lesson-panel"><div class="lesson-kicker">STEP '+(state.step+1)+' OF 5 <span>·</span> '+E(STEPS[state.step])+'</div><h2>'+E(STEPS[state.step])+'.</h2>';
  if(state.step===0){h+='<p class="lesson-description">Read the writing task carefully. Then answer the questions about the reader, purpose and style.</p>'+taskBox(g,false)}
- if(state.step===1){h+='<p class="lesson-description">Study the annotated example before answering the questions about good writing.</p>'+sampleModel(g)}
+ if(state.step===1){h+='<p class="lesson-description">Study the annotated example before answering the questions about good writing.</p>'+(g.id==='essay'?'<p class="topic-note"><strong>Why a different topic?</strong> The model illustrates online banking. Your final task is about online shopping. The same for-and-against structure applies to both.</p>':'')+sampleModel(g)}
  if(state.step===2){h+='<p class="lesson-description">Choose expressions that fit the text type and the meaning.</p><div class="language-strip"><strong>Useful language:</strong> '+g.bank.slice(0,4).map(x=>'<span>'+E(x)+'</span>').join('')+'</div>'}
  h+=exampleBox(g,state.step);
  h+='<div class="exercise-card"><div class="exercise-title"><span class="exercise-count">EXERCISE '+num+' OF '+n+'</span><strong>YOUR TURN</strong></div><p class="exercise-instruction">'+(t.type==='choice'?'Choose ONE answer.':'Complete the missing expression.')+'</p><h3>'+E(t.prompt)+'</h3>';
@@ -130,8 +131,8 @@ app.addEventListener('click',ev=>{
  if(action==='home'){link(null);return}
  if(action==='open'){link(btn.dataset.id,0,0);return}
  if(action==='step'){link(state.id,+btn.dataset.step,0);return}
- if(action==='guide'){link(state.id,'guide');return}
- if(action==='back-to-lesson'){link(state.id,0,0);return}
+ if(action==='guide'){returnTo={id:state.id,step:state.step,q:state.q};link(state.id,'guide');return}
+ if(action==='back-to-lesson'){link(state.id,returnTo.id===state.id?returnTo.step:0,returnTo.id===state.id?returnTo.q:0);return}
  if(action==='select'){state.selected=+btn.dataset.value;state.feedback=null;render();return}
  if(action==='check'){check();return}
  if(action==='next'){next();return}
