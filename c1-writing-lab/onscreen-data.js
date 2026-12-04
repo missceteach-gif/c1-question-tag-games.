@@ -1249,4 +1249,3 @@ window.ONSCREEN_MODULES=[
     ]
   }
 ];
-window.ONSCREEN_BOOK={title:'On Screen C1 Student’s Book',url:'https://drive.google.com/file/d/1w63DHcZrRA9VFI_qXwycrTXhYKDMfWfb/view',embed:'https://drive.google.com/file/d/1w63DHcZrRA9VFI_qXwycrTXhYKDMfWfb/preview'};
