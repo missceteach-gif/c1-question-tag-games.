@@ -1,4 +1,4 @@
-/* Book-aligned pedagogical adaptation. Original On Screen textbook stays in the owner's Google Drive; no scans redistributed. */
+/* Original C1 writing practice aligned with the On Screen textbook; no pages reproduced. */
 window.ONSCREEN_MODULES=[
   {
     "id": "informal",
@@ -519,27 +519,27 @@ window.ONSCREEN_MODULES=[
       {
         "type": "choice",
         "tag": "ANALYSE THE MODEL",
-        "prompt": "In the junk-food discussion, which point concerns the persuasive influence of images?",
+        "prompt": "In this model essay, which idea explains how advertising can influence people's appearance choices?",
         "options": [
-          "Increasing the price of unhealthy snacks.",
-          "Advertising that makes unhealthy products attractive.",
-          "Educating teenagers about healthier choices in school."
+          "Advertising appears only in magazines, so its influence is limited.",
+          "Idealised images appear repeatedly and may make unrealistic beauty standards seem normal.",
+          "People only change their appearance because they want more friends."
         ],
         "answer": 1,
-        "why": "This argument focuses on how advertising frames unhealthy food and influences behaviour.",
+        "why": "Repeated exposure to idealised images helps explain how advertising can shape perceptions of normal appearance.",
         "context": ""
       },
       {
         "type": "choice",
         "tag": "PARAPHRASE",
-        "prompt": "Which paraphrase best preserves 'schools could help young people choose healthier food'?",
+        "prompt": "Which paraphrase best preserves 'Advertisements can influence teenagers' ideas of a normal appearance'?",
         "options": [
-          "Schools should prevent teenagers from buying any food.",
-          "Educational institutions could guide adolescents towards more nutritious choices.",
-          "Healthy food is preferred by most young people at school."
+          "Teenagers are unable to distinguish advertisements from reality.",
+          "The images promoted in advertising may shape adolescents' expectations of how they should look.",
+          "Appearance is irrelevant to teenagers who watch advertisements."
         ],
         "answer": 1,
-        "why": "The meaning is retained while synonyms and sentence structure change.",
+        "why": "The paraphrase preserves both the influence of advertising and the idea of expectations while changing vocabulary and structure.",
         "context": ""
       },
       {
@@ -675,14 +675,14 @@ window.ONSCREEN_MODULES=[
       {
         "type": "choice",
         "tag": "MODEL ANALYSIS",
-        "prompt": "The model of neighbourhood improvements says some measures worked and others did not. What does that demonstrate?",
+        "prompt": "The model report explains the problems faced by people experiencing homelessness and then suggests solutions. Why is this effective?",
         "options": [
-          "A nuanced assessment of effectiveness.",
-          "A contradiction that should be removed.",
-          "A lack of evidence that makes any report impossible."
+          "The recommendations respond to the findings described earlier.",
+          "It allows the writer to avoid discussing any causes.",
+          "A report should always begin with a personal anecdote."
         ],
         "answer": 0,
-        "why": "Evaluation should acknowledge successes and limitations.",
+        "why": "A well-organised report connects its recommendations to the problems and evidence it has presented.",
         "context": ""
       },
       {
@@ -805,27 +805,27 @@ window.ONSCREEN_MODULES=[
       {
         "type": "choice",
         "tag": "UNDERSTAND THE TASK",
-        "prompt": "How should arguments for and against online banking be organised?",
+        "prompt": "How should arguments for and against online shopping be organised?",
         "options": [
           "Alternate one advantage and one drawback in every sentence.",
           "Group advantages and disadvantages in separate main-body paragraphs.",
           "Devote the first paragraph to personal experience and the second to recommendations."
         ],
         "answer": 1,
-        "why": "The book’s 6F guidance specifies separate paragraphs for each side.",
+        "why": "For-and-against essays keep the two sides in separate body paragraphs, even when the final writing topic is online shopping.",
         "context": ""
       },
       {
         "type": "choice",
         "tag": "REGISTER",
-        "prompt": "Which sentence is most suitable for the introduction?",
+        "prompt": "Which sentence is most suitable for the introduction to an essay about online shopping?",
         "options": [
-          "Online banking is obviously brilliant and anyone who disagrees is wrong.",
-          "The increasing use of online banking has prompted debate about its convenience and potential risks.",
-          "I'm going to tell you why online banking is a terrible idea."
+          "Online shopping is obviously perfect and anyone who disagrees is wrong.",
+          "The growth of online shopping has raised questions about convenience and possible drawbacks.",
+          "I'm going to tell you why buying things online is a terrible idea."
         ],
         "answer": 1,
-        "why": "A for-and-against introduction frames the debate without prejudging the conclusion.",
+        "why": "A for-and-against essay begins with a balanced introduction that presents the issue without prejudging the conclusion.",
         "context": ""
       },
       {
@@ -987,14 +987,14 @@ window.ONSCREEN_MODULES=[
       {
         "type": "choice",
         "tag": "MODEL ANALYSIS",
-        "prompt": "Why are details about damp walls, faint voices and dim lights effective?",
+        "prompt": "Why are details such as dark clouds, distant voices and heavy rain effective in a narrative?",
         "options": [
-          "They list scenery without influencing the reader.",
-          "They make the situation concrete through touch, hearing and sight.",
-          "They prove that the narrator was familiar with the cave."
+          "They list irrelevant facts that distract from the plot.",
+          "They engage the senses and help readers imagine the danger.",
+          "They prove that the narrator already knew what would happen."
         ],
         "answer": 1,
-        "why": "Sensory imagery helps readers experience the setting and suspense.",
+        "why": "Visual, auditory and tactile details bring the scene to life and build tension.",
         "context": ""
       },
       {
@@ -1156,14 +1156,14 @@ window.ONSCREEN_MODULES=[
       {
         "type": "choice",
         "tag": "EVALUATE A STRENGTH",
-        "prompt": "Which sentence best supports the claim that a documentary is thought-provoking?",
+        "prompt": "Which sentence best supports the claim that a film is thought-provoking?",
         "options": [
-          "It was an absolutely fantastic documentary.",
-          "The documentary was popular with everyone.",
-          "By juxtaposing personal experience with research findings, it challenges viewers to reconsider their habits."
+          "The film is widely regarded as a fantastic success.",
+          "Every scene is good and the film has an excellent cast.",
+          "By showing the impact of ambition on relationships, it encourages viewers to reconsider their own priorities."
         ],
         "answer": 2,
-        "why": "Specific technique and impact justify the evaluation.",
+        "why": "A precise reference to the film's themes and their impact offers evidence for the evaluation.",
         "context": ""
       },
       {
