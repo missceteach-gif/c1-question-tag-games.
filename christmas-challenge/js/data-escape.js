@@ -12,16 +12,18 @@ C1X.escape = {
   ],
   rooms: [
   {
-    id: "e-email", n: 1, clock: "22:00", units: [5, 3],
+    id: "e-email", n: 1, clock: "22:00", units: [2, 3, 4, 5],
     title: "The Email",
     story: "<div class='email'><div class='email-head'><span><b>From:</b> Accounts Team (shared inbox)</span><span><b>To:</b> ALL STAFF</span><span><b>Sent:</b> 21:47</span><span><b>Subject:</b> Merry Christmas. I know what you did.</span></div><p>Dear Mr Bernal,</p><p>In October you told us that the company was “doing brilliantly” and that nobody would be made redundant. You insisted that we should all go the extra mile this Christmas. You even promised to give everyone a pay rise in January.</p><p>I’ve seen the figures. The company has been in the red since the summer. And yet someone has arranged a very generous golden handshake for himself — signed, dated and hidden in a folder called <i>Recipes</i>.</p><p>Tonight you are planning to announce “an exciting new chapter” in your speech. Everyone deserves to know what that new chapter really means.</p><p>You won’t lead us up the garden path again.</p><p><i>— A colleague who can read between the lines</i></p></div>",
-    task: "Analyse the email. Your answers will tell you what kind of person sent it.",
-    hints: ["Look for words connected with money and numbers: what has the writer actually seen?", "‘A new chapter’ in a company speech, when the company is losing money, is often a euphemism. For what?"],
+    task: "The email is full of expressions from our slides. Decode them to find out what happened.",
+    hints: ["All the idioms come from Unit 3 (work and business) and Unit 4 (house idioms).", "Look at the reported speech: what did Mr Bernal say in October, word for word?"],
     items: [
-      { t: "mcq", q: "What is the writer accusing Mr Bernal of?", o: ["Misleading the staff about the company’s finances", "Stealing a colleague’s recipes", "Cancelling the Christmas party", "Firing a member of staff unfairly"], why: "He said the company was ‘doing brilliantly’, but it has been ‘in the red since the summer’.", no: [null, "‘Recipes’ is just the name of the folder where the document is hidden.", "The party is happening.", "Nobody has been fired — yet."] },
-      { t: "mcq", q: "In October, Mr Bernal’s exact words were: “Nobody will be made redundant.” Which report is correct?", o: ["He said that nobody would be made redundant.", "He said that nobody will made redundant.", "He told that nobody would be made redundant.", "He said us that nobody would be redundant made."], why: "Will → would; say + that-clause (no object); passive be made redundant.", no: [null, "‘Will made’ is ungrammatical.", "Tell needs an object: he told us that…", "Say doesn’t take a personal object, and the word order is wrong."] },
-      { t: "mcq", q: "Which phrase best shows that the writer has had access to financial information?", o: ["“I’ve seen the figures.”", "“You even promised to give everyone a pay rise.”", "“A colleague who can read between the lines.”", "“Everyone deserves to know.”"], why: "Having seen the figures implies access to accounts or budgets.", no: [null, "Everyone heard the promise.", "This signature describes a personality, not access.", "This is an opinion."] },
-      { t: "mcq", q: "What is the ‘exciting new chapter’ in Mr Bernal’s speech most likely to be?", o: ["An announcement of job cuts", "A new Christmas tradition", "His promotion to director", "A pay rise for everyone"], why: "A company in the red + a golden handshake for the boss + a vague ‘new chapter’ = redundancies, contradicting what he promised.", no: [null, "Nothing in the email suggests a tradition.", "He is arranging to LEAVE with a golden handshake.", "That was the empty promise."] }
+      { t: "mcq", q: "“The company has been in the red since the summer.” What does the writer mean?", o: ["The company has been losing money", "The company has been very successful", "The company has changed its logo", "The company has hired new staff"], why: "Be in the red = be losing money or in debt (Unit 3, Work & Business 2).", no: [null, "That would be the opposite: ‘in the black’.", "Red here is about money, not colours.", "Nothing to do with staff."] },
+      { t: "mcq", q: "Someone has arranged “a very generous golden handshake for himself”. What is that?", o: ["A large payment for leaving the company", "A promotion to director", "A bonus for every employee", "A Christmas present from the staff"], why: "A golden handshake = a large payment given to someone who leaves a company (Unit 3).", no: [null, "He is leaving, not being promoted.", "Only he gets it — that’s the scandal.", "It comes from the company, not the staff."] },
+      { t: "mcq", q: "“You insisted that we should all go the extra mile.” What did Bernal want the staff to do?", o: ["Make more effort than expected", "Walk to work", "Travel to a new office", "Work fewer hours"], why: "Go the extra mile = make more effort than is expected (Unit 3, Idioms 1).", no: [null, "It’s an idiom, not a real mile.", "Nothing to do with moving offices.", "The opposite."] },
+      { t: "mcq", q: "“You won’t lead us up the garden path again.” The writer is saying that Bernal…", o: ["has deceived the staff before", "has shown them round his garden", "has helped them find a solution", "has given them a day off"], why: "Lead someone up the garden path = deceive them (Unit 4, house idioms).", no: [null, "The garden is metaphorical.", "The opposite: he misled them.", "Not related."] },
+      { t: "mcq", q: "The email is signed “a colleague who can read between the lines”. This person…", o: ["understands meanings that are hidden or not stated", "reads very slowly and carefully", "works in the library", "writes long emails"], why: "Read between the lines = find a meaning that is implied, not stated (Unit 2, education idioms).", no: [null, "That would be ‘pore over’.", "It’s an idiom, not a job.", "Not the meaning."] },
+      { t: "mcq", q: "In October, Bernal’s exact words were: “Nobody will be made redundant.” Which report is correct?", o: ["He said that nobody would be made redundant.", "He said that nobody will made redundant.", "He told that nobody would be made redundant.", "He said us that nobody would be redundant made."], why: "Reported speech (Unit 5): will → would; say + that, without a person; passive ‘be made redundant’ (Unit 3).", no: [null, "‘Will made’ is ungrammatical.", "Tell needs a person: ‘He told us that…’.", "Say doesn’t take a person, and the word order is wrong."] }
     ],
     clue: "The writer has seen the company accounts and believes Mr Bernal was going to announce job cuts tonight. But the email came from a <b>shared</b> inbox. Time to check the personnel files."
   },
@@ -41,17 +43,17 @@ C1X.escape = {
     clue: "Íñigo fits the profile. But Teo set up the shared Accounts inbox last week, so he knows the password too. Then, in Mr Bernal’s office, you notice something stuck in the shredder…"
   },
   {
-    id: "e-shredder", n: 3, clock: "22:45", units: [1, 3, 5],
+    id: "e-shredder", n: 3, clock: "22:45", units: [1, 5],
     title: "The Shredded Note",
     story: "<p>Five strips of paper are stuck in Mr Bernal’s shredder. They’re in his handwriting, but one key word on each strip has been torn. Rebuild each word from the word in capitals. <b>Read the first letters of your five answers in order.</b></p>",
     task: "Word formation. The first letter of each answer, in order, spells something important.",
-    hints: ["The five answers begin with A, T, T, I and C.", "Strip 4 needs a negative prefix: what kind of person leaves the oven on?"],
+    hints: ["The five answers begin with A, T, T, I and C.", "Strip 4 needs a negative prefix: the opposite of sincere."],
     items: [
-      { t: "gap", root: "ASTONISH", q: "Strip 1: “The view of the estuary from up there is [[ ]] — nobody would ever look for me…”", acc: ["astonishing"], why: "Astonish → astonishing." },
-      { t: "gap", root: "TENSE", q: "Strip 2: “…there’s far too much [[ ]] between Sales and Accounts tonight…”", acc: ["tension"], why: "Tense → tension (noun)." },
-      { t: "gap", root: "TOLERATE", q: "Strip 3: “…the staff will have zero [[ ]] for another empty promise…”", acc: ["tolerance"], why: "Tolerate → tolerance." },
-      { t: "gap", root: "RESPONSIBLE", q: "Strip 4: “…running away is utterly [[ ]], I know, but…”", acc: ["irresponsible"], why: "Responsible → irresponsible (negative prefix ir-)." },
-      { t: "gap", root: "CALCULATE", q: "Strip 5: “…it’s a [[ ]] risk: I’ll stay up there until everyone has gone home.”", acc: ["calculated"], why: "Calculate → calculated (a calculated risk = a risk you have thought about carefully)." }
+      { t: "gap", root: "ASTONISH", q: "Strip 1: “The view of the estuary from up there is [[ ]] — nobody would ever look for me…”", acc: ["astonishing"], why: "Astonish → astonishing. In Unit 5, ‘mind-blowing’ = astonishing." },
+      { t: "gap", root: "TENACITY", q: "Strip 2: “…Íñigo is so [[ ]] that he will never stop checking the figures…”", acc: ["tenacious"], why: "Tenacity → tenacious: determined, unwilling to give up (Unit 1 personality vocabulary)." },
+      { t: "gap", root: "TENSE", q: "Strip 3: “…there’s far too much [[ ]] between Sales and Accounts tonight…”", acc: ["tension"], why: "Tense → tension (noun). Unit 1: a tense relationship = a stressed one." },
+      { t: "gap", root: "SINCERE", q: "Strip 4: “…they’ll say my speech was fake and [[ ]], and they’ll be right…”", acc: ["insincere"], why: "Sincere → insincere. Unit 1: fake / dishonest (insincere)." },
+      { t: "gap", root: "CONSCIENCE", q: "Strip 5: “…a [[ ]] manager would tell them the truth, but I’ll stay up there until everyone has gone home.”", acc: ["conscientious"], why: "Conscience → conscientious: careful and responsible (Unit 1)." }
     ],
     clue: "The first letters spell <b>A-T-T-I-C</b>. Mr Bernal wasn’t kidnapped — he planned to hide somewhere with a view of the estuary until everyone had gone home. But who turned off the lights?"
   },

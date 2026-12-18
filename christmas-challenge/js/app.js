@@ -226,7 +226,7 @@
     }
     if (item.t === "transform") {
       return "<p class='tf-first'>" + esc(item.first) + "</p>" + (item.key ? "<p><span class='key'>" + esc(item.key) + "</span></p>" : "") +
-        "<p class='tf-second'>" + (item.start ? "<span>" + esc(item.start) + "</span>" : "") + "<input type='text' class='txt wide' autocomplete='off' autocapitalize='off' spellcheck='false' aria-label='Complete the sentence' value='" + esc(val || "") + "'" + dis + "><span>" + esc(item.end || "") + "</span></p>";
+        "<p class='tf-second'>" + (item.start ? "<span>" + esc(item.start) + "</span>" : "") + "<input type='text' class='txt wide' autocomplete='off' autocapitalize='off' spellcheck='false' aria-label='Complete the sentence' value='" + esc(val || "") + "'" + dis + ">" + (item.end && /[a-z0-9]/i.test(item.end) ? "<span>" + esc(item.end) + "</span>" : "") + "</p>";
     }
     if (item.t === "errline") {
       var v = val || {};
