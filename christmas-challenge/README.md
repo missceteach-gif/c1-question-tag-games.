@@ -9,7 +9,8 @@ It uses no other files in the repository, so nothing already published is affect
 
 - `index.html`: the page
 - `css/styles.css`: the design
-- `js/data-*.js`: all the content (`data-pics.js` = idioms in pictures) (edit these to add or change activities)
+- `js/data-*.js`: all the content (edit these to add or change activities). `data-pics.js`: idioms in pictures, each item is [photo, idiom, meaning, sentence with a gap, accepted answers].
+- `fonts/`: self-hosted Bricolage Grotesque and Figtree (SIL Open Font Licence), so the site does not depend on Google Fonts.
 - `js/app.js`: the engine (navigation, autocorrection, progress saved in localStorage)
 - `img/`: idiom photos taken from the Canva class slides
 - `audio/*.mp3`: original listening recordings (synthesised British voices)

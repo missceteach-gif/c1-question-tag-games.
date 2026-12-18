@@ -3,19 +3,19 @@
 (function () {
   "use strict";
   var C = window.C1X;
-  var STORE_KEY = "c1-christmas-challenge-2627";
+  var STORE_KEY = "c1-christmas-challenge-2627-v3";
 
   /* ---------------- structure ---------------- */
   var UNITS = [
-    { n: 1, title: "Family, personality & relationships", img: "house-on-fire", source: "On Screen · Module 1",
+    { n: 1, title: "Family, personality & relationships", img: "house-on-fire", source: "On Screen, Module 1",
       acts: ["pic-u1", "v-personality-nuance", "g-tenses", "g-comparisons", "r-difficult-friend"] },
     { n: 2, title: "Education & language learning", img: "cover-a-lot-of-ground", source: "Live & Learn",
       acts: ["pic-u2", "v-education-phrasals", "v-education-idioms", "g-auxiliaries", "g-emphasis", "r-degree-delusion"] },
-    { n: 3, title: "Jobs & working life", img: "snowed-under", source: "On Screen · Module 3",
+    { n: 3, title: "Jobs & working life", img: "snowed-under", source: "On Screen, Module 3",
       acts: ["pic-u3a", "pic-u3b", "v-work-idioms", "g-ing-inf-meaning", "g-advanced-forms", "g-intensifiers"] },
-    { n: 4, title: "Homes & house features", img: "skeleton", source: "Jetstream · Outcomes",
+    { n: 4, title: "Homes & house features", img: "skeleton", source: "Jetstream and Outcomes",
       acts: ["pic-u4", "v-house-features", "v-house-idioms", "g-noun-phrases", "l-home-truths", "r-beachfront-bungalow"] },
-    { n: 5, title: "Back to nature: landscapes", img: "woods", source: "On Screen · Module 7 (lesson 1)",
+    { n: 5, title: "Back to nature: landscapes", img: "woods", source: "On Screen, Module 7 (lesson 1)",
       acts: ["v-landscapes", "v-survival-chunks", "g-reported-speech", "g-reporting-verbs", "l-estuary-rescue"] }
   ];
   var MIX = { key: "mix", title: "Mixed review", img: "candle-both-ends",
@@ -27,21 +27,12 @@
   function groupOf(id) { var p = id.split("-")[0]; return p === "r" || p === "l" ? "rl" : p; }
   function groupName(id) { var g = groupOf(id); for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].key === g) return GROUPS[i].name; return ""; }
 
-  /* picture sets → multiple-choice activities */
+  /* picture sets → production items: photo + sentence, write the idiom in the right form */
   var picActs = C.pics.map(function (set) {
-    var all = set.items;
     return {
-      id: set.id, units: set.units, title: set.title, intro: set.intro, kicker: all.length + " photos from our class slides", photo: true,
-      items: all.map(function (it, i) {
-        var r = seeded(set.id + i), others = all.filter(function (x, k) { return k !== i; });
-        var picks = [];
-        while (picks.length < 3 && others.length) picks.push(others.splice(Math.floor(r() * others.length), 1)[0]);
-        return {
-          t: "mcq", img: it[0], q: "Which idiom does this photo show?",
-          o: [it[1]].concat(picks.map(function (p) { return p[1]; })),
-          why: "“" + it[1] + "” = " + it[2] + ". Example: " + it[3],
-          no: [null].concat(picks.map(function (p) { return "“" + p[1] + "” means " + p[2] + "."; }))
-        };
+      id: set.id, units: set.units, title: set.title, intro: set.intro, kicker: set.items.length + " photos from our class slides", photo: true,
+      items: set.items.map(function (it) {
+        return { t: "gap", img: it[0], q: it[3], acc: it[4], why: "“" + it[1] + "”: " + it[2] + "." };
       })
     };
   });
@@ -81,6 +72,12 @@
   function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function gapHtml(q) { return esc(q).replace(/\[\[ \]\]/g, "<span class='blank'>______</span>"); }
+  function qHtml(q) {
+    var m = /^([A-Z][A-Z &]+[A-Z]) [\u2014-] (.*)$/.exec(q);
+    if (!m) return gapHtml(q);
+    var tag = m[1].charAt(0) + m[1].slice(1).toLowerCase();
+    return "<span class='qtag'>" + esc(tag) + "</span>" + gapHtml(m[2]);
+  }
   function seeded(seedStr) {
     var h = 2166136261; for (var i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
     return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; };
@@ -102,7 +99,11 @@
   }
   function stripFrame(input, item) {
     var s = norm(input);
-    if (item.start) { var a = norm(item.start.replace(/\(that\)/i, "")); if (a && s.indexOf(a + " ") === 0) s = s.slice(a.length + 1); }
+    if (item.start) {
+      [item.start.replace(/\(that\)/i, "that"), item.start.replace(/\(that\)/i, "")].some(function (v) {
+        var a = norm(v); if (a && s.indexOf(a + " ") === 0) { s = s.slice(a.length + 1); return true; } return false;
+      });
+    }
     if (item.end) { var e = norm(item.end); if (e && e.length > 1 && s.slice(-e.length) === e) s = s.slice(0, -e.length).trim(); }
     if (item.optThat && s.indexOf("that ") === 0) s = s.slice(5);
     return s.replace(/[,.]$/, "").trim();
@@ -168,23 +169,23 @@
   function viewHome() {
     var res = resumeTarget(), ra = res ? (ACT[res] || ROOM[res]) : null;
     var all = ACTS.concat(ROOMS), tot = secStats(all);
-    var rows = UNITS.map(function (u) {
+    var cards = UNITS.map(function (u) {
       var s = secStats(actsOf(u));
-      var kinds = []; GROUPS.forEach(function (g) { var c = u.acts.filter(function (id) { return groupOf(id) === g.key; }).length; if (c) kinds.push(g.name.toLowerCase()); });
-      return "<li><a class='unit-row' href='#/unit/" + u.n + "'><span class='unit-n' aria-hidden='true'>" + u.n + "</span>" + img(u.img, "", "unit-ph") +
-        "<span class='unit-txt'><span class='unit-k'>Unit " + u.n + "</span><span class='unit-t'>" + esc(u.title) + "</span><span class='unit-m'>" + esc(kinds.join(", ")) + "</span></span>" +
-        "<span class='unit-p'>" + bar(s.done, s.total) + "<span>" + s.done + " of " + s.total + "</span></span></a></li>";
+      return "<li><a class='ucard' href='#/unit/" + u.n + "'><span class='ucard-ph'>" + img(u.img, "") + "<span class='ucard-n' aria-hidden='true'>" + u.n + "</span></span>" +
+        "<span class='ucard-body'><span class='sr'>Unit " + u.n + ": </span><span class='ucard-t'>" + esc(u.title) + "</span>" +
+        "<span class='ucard-p'>" + bar(s.done, s.total) + "<span>" + s.done + "/" + s.total + "</span></span></span></a></li>";
     }).join("");
     var mix = secStats(actsOf(MIX)), esc0 = secStats(ROOMS);
     setPage(
-      "<section class='hero'><div class='hero-copy'><h1>The Great <span class=\'c1\'>C1</span> Christmas Challenge</h1><p class='sub'>Five units. One festive mission. Can you keep your English sharp over Christmas?</p>" +
-      (ra ? "<a class='btn btn-gold' href='" + hrefFor(res) + "'>Continue: " + esc(ra.title) + "</a>" : "<a class='btn btn-gold' href='#/unit/1'>Start with Unit 1</a>") +
-      "<p class='hero-note'>" + tot.done + " of " + tot.total + " activities completed · your answers are saved in this browser</p></div>" +
-      "<div class='hero-photos' aria-hidden='true'>" + img("golden-handshake", "", "hp hp1") + img("house-on-fire", "", "hp hp2") + img("ducks-in-a-row", "", "hp hp3") + "</div></section>" +
-      "<section class='contents' aria-labelledby='ch'><h2 id='ch'>Choose a unit</h2><ol class='unit-list'>" + rows + "</ol></section>" +
+      "<section class='hero'><div class='hero-in'><h1>The Great <span class='c1'>C1</span> Christmas Challenge</h1>" +
+      "<p class='sub'>Revise Units 1 to 5 over the holidays: the idioms from our slides, the grammar we studied, exam tasks and an office-party mystery to solve.</p>" +
+      "<div class='hero-cta'>" + (ra ? "<a class='btn btn-gold btn-big' href='" + hrefFor(res) + "'>Continue: " + esc(ra.title) + "</a>" : "<a class='btn btn-gold btn-big' href='#/unit/1'>Start with Unit 1</a>") +
+      "<p class='hero-note'>" + tot.done + " of " + tot.total + " activities completed. Your answers are saved in this browser.</p></div></div>" +
+      "<div class='mosaic' aria-hidden='true'>" + img("ducks-in-a-row", "") + img("house-on-fire", "") + img("flying-colours", "") + img("extra-mile", "") + "</div></section>" +
+      "<section class='units' aria-labelledby='uh'><h2 id='uh'>Choose a unit</h2><ol class='unit-grid'>" + cards + "</ol></section>" +
       "<section class='extras'>" +
-      "<a class='extra' href='#/mix'>" + img(MIX.img, "", "extra-ph") + "<span class='extra-txt'><span class='extra-t'>Mixed review</span><span>Exam-style tasks that mix all five units: cloze, word formation, key word transformations, error hunt.</span>" + bar(mix.done, mix.total) + "<span class='small'>" + mix.done + " of " + mix.total + " completed</span></span></a>" +
-      "<a class='extra extra-esc' href='#/escape'>" + img("golden-handshake", "", "extra-ph") + "<span class='extra-txt'><span class='extra-t'>The Christmas Escape Challenge</span><span>The office party has been sabotaged and the manager has vanished. Six rooms, one mystery, solve it before midnight.</span>" + bar(esc0.done, esc0.total) + "<span class='small'>" + esc0.done + " of 6 rooms solved</span></span></a>" +
+      "<a class='extra' href='#/mix'><span class='extra-txt'><span class='extra-t'>Mixed review</span><span class='extra-d'>Exam-format tasks that mix all five units: cloze, word formation, key word transformations and an error hunt.</span><span class='extra-p'>" + bar(mix.done, mix.total) + "<span>" + mix.done + "/" + mix.total + "</span></span></span></a>" +
+      "<a class='extra extra-esc' href='#/escape'>" + img("golden-handshake", "", "extra-ph") + "<span class='extra-txt'><span class='extra-t'>The Mistletoe Memo</span><span class='extra-d'>The office party has been sabotaged and the manager has vanished. Six rooms, every clue in C1 English. Solve it before midnight.</span><span class='extra-p'>" + bar(esc0.done, esc0.total) + "<span>" + esc0.done + "/6 rooms</span></span></span></a>" +
       "</section>", "", "home");
   }
 
@@ -202,8 +203,8 @@
     var idx = UNITS.indexOf(sec), prev = sec === MIX ? UNITS[4] : UNITS[idx - 1], next = sec === MIX ? null : (UNITS[idx + 1] || MIX);
     var head = sec === MIX
       ? "<header class='sec-head'>" + img(sec.img, "", "sec-ph") + "<div><p class='sec-k'>All units</p><h1>Mixed review</h1><p class='lede'>Exam-style tasks that combine vocabulary and grammar from Units 1 to 5.</p>"
-      : "<header class='sec-head'>" + img(sec.img, "", "sec-ph") + "<div><p class='sec-k'>Unit " + sec.n + " · " + esc(sec.source) + "</p><h1>" + esc(sec.title) + "</h1>";
-    setPage(head + "<p class='sec-prog'>" + bar(s.done, s.total) + " " + s.done + " of " + s.total + " completed" + (s.acc !== null ? " · " + s.acc + "% correct so far" : "") + "</p></div></header>" +
+      : "<header class='sec-head'>" + img(sec.img, "", "sec-ph") + "<div><p class='sec-k'>Unit " + sec.n + "</p><h1>" + esc(sec.title) + "</h1><p class='sec-src'>From " + esc(sec.source.replace(/ \u00b7 /g, ", ")) + "</p>";
+    setPage(head + "<p class='sec-prog'>" + bar(s.done, s.total) + " " + s.done + " of " + s.total + " completed" + (s.acc !== null ? ", " + s.acc + "% correct so far" : "") + "</p></div></header>" +
       groups +
       "<nav class='pager' aria-label='Units'>" + (prev ? "<a href='" + sectionHref(prev) + "'>← " + esc(sectionName(prev)) + "</a>" : "<span></span>") + (next ? "<a href='" + sectionHref(next) + "'>" + esc(sectionName(next)) + " →</a>" : "<a href='#/escape'>Escape challenge →</a>") + "</nav>",
       sec === MIX ? "Mixed review" : "Unit " + sec.n, sec === MIX ? "mix" : "u" + sec.n);
@@ -307,7 +308,7 @@
     stage.innerHTML = dots(act) +
       "<section class='qcard" + (res === true ? " is-ok" : res === false ? " is-no" : "") + (item.img ? " has-photo" : "") + "' aria-label='Question " + (i + 1) + " of " + n + "'>" +
       (item.img ? "<figure class='qphoto'>" + img(item.img, "Photo illustrating an idiom") + "</figure>" : "") +
-      "<div class='qbody'><p class='qnum'>Question " + (i + 1) + " of " + n + "</p>" + (item.q ? "<p class='q'>" + gapHtml(item.q) + "</p>" : "") +
+      "<div class='qbody'><p class='qnum'>Question " + (i + 1) + " of " + n + "</p>" + (item.q ? "<p class='q'>" + qHtml(item.q) + "</p>" : "") +
       control(act, item, i, val, locked) +
       "<div class='fb' aria-live='polite'>" + (res !== undefined ? feedback(item, val, res) : "") + "</div>" +
       "<div class='qnav'><button class='btn btn-line' id='q-prev'" + (i === 0 ? " disabled" : "") + ">Previous</button>" +
@@ -349,7 +350,7 @@
         "<button class='btn btn-line' id='reset'>Start again</button>" +
         (nx ? "<a class='btn btn-gold' href='" + hrefFor(nx.id) + "'>Next: " + esc(nx.title) + "</a>" : "<a class='btn btn-gold' href='" + (isRoom ? "#/escape" : sectionHref(sec)) + "'>Back to " + (isRoom ? "the rooms" : esc(sectionName(sec))) + "</a>") + "</div></div>";
     } else {
-      h += "<p class='foot-links'><a href='" + (isRoom ? "#/escape" : sectionHref(sec)) + "'>Back to " + (isRoom ? "the rooms" : esc(sectionName(sec))) + "</a>" + (nx ? " <span aria-hidden='true'>·</span> <a href='" + hrefFor(nx.id) + "'>Skip to: " + esc(nx.title) + "</a>" : "") + "</p>";
+      h += "<p class='foot-links'><a href='" + (isRoom ? "#/escape" : sectionHref(sec)) + "'>Back to " + (isRoom ? "the rooms" : esc(sectionName(sec))) + "</a>" + (nx ? " <a href='" + hrefFor(nx.id) + "'>Skip to: " + esc(nx.title) + "</a>" : "") + "</p>";
     }
     el.innerHTML = h;
     var rw = $("#retry-wrong"); if (rw) rw.addEventListener("click", function () { var s = S(act.id), first = -1; act.items.forEach(function (it, i) { if (s.r[i] === false) { delete s.r[i]; if (first < 0) first = i; } }); s.cur = Math.max(0, first); save(); viewActivity(act.id); });
