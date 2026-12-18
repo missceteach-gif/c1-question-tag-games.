@@ -8,15 +8,15 @@
   /* ---------------- structure ---------------- */
   var UNITS = [
     { n: 1, title: "Family, personality & relationships", img: "house-on-fire", source: "On Screen, Module 1",
-      acts: ["pic-u1", "v-personality-nuance", "g-tenses", "g-comparisons", "r-difficult-friend"] },
+      acts: ["pic-u1", "v-personality-nuance", "v-personality-write", "v-relationships", "g-tenses", "g-comparisons", "r-difficult-friend"] },
     { n: 2, title: "Education & language learning", img: "cover-a-lot-of-ground", source: "Live & Learn",
-      acts: ["pic-u2", "v-education-phrasals", "v-education-idioms", "g-auxiliaries", "g-emphasis", "r-degree-delusion"] },
+      acts: ["pic-u2", "v-education-phrasals", "v-education-vocab", "v-education-idioms", "g-auxiliaries", "g-emphasis", "r-degree-delusion"] },
     { n: 3, title: "Jobs & working life", img: "snowed-under", source: "On Screen, Module 3",
       acts: ["pic-u3a", "pic-u3b", "v-work-idioms", "g-ing-inf-meaning", "g-advanced-forms", "g-intensifiers"] },
     { n: 4, title: "Homes & house features", img: "skeleton", source: "Jetstream and Outcomes",
-      acts: ["pic-u4", "v-house-features", "v-house-idioms", "g-noun-phrases", "l-home-truths", "r-beachfront-bungalow"] },
+      acts: ["pic-u4", "v-house-features", "v-home-adjectives", "v-house-idioms", "g-noun-phrases", "l-home-truths", "r-beachfront-bungalow"] },
     { n: 5, title: "Back to nature: landscapes", img: "woods", source: "On Screen, Module 7 (lesson 1)",
-      acts: ["v-landscapes", "v-survival-chunks", "g-reported-speech", "g-reporting-verbs", "l-estuary-rescue"] }
+      acts: ["v-landscapes", "v-landscape-adjectives", "v-movement-verbs", "v-survival-chunks", "g-reported-speech", "g-reporting-verbs", "l-estuary-rescue"] }
   ];
   var MIX = { key: "mix", title: "Mixed review", img: "candle-both-ends",
     acts: ["v-collocation-detective", "v-spot-intruder", "v-word-formation", "u-mc-cloze", "u-open-cloze", "u-word-formation", "u-key-word", "u-error-correction"] };
@@ -30,8 +30,9 @@
   /* picture sets → production items: photo + sentence, write the idiom in the right form */
   var picActs = C.pics.map(function (set) {
     return {
-      id: set.id, units: set.units, title: set.title, intro: set.intro, kicker: set.items.length + " photos from our class slides", photo: true,
+      id: set.id, units: set.units, title: set.title, intro: set.intro, kicker: set.items.filter(Array.isArray).length + " photos from our class slides" + (set.items.length > set.items.filter(Array.isArray).length ? ", plus rewriting" : ""), photo: true,
       items: set.items.map(function (it) {
+        if (!Array.isArray(it)) return it;
         return { t: "gap", img: it[0], q: it[3], acc: it[4], why: "“" + it[1] + "”: " + it[2] + "." };
       })
     };
@@ -140,6 +141,8 @@
     list.forEach(function (a) { var s = stats(a); if (s.status === "done") done++; right += s.right; checked += s.checked; });
     return { done: done, total: list.length, acc: checked ? Math.round(100 * right / checked) : null };
   }
+  function qCount(list) { return list.reduce(function (n, a) { return n + a.items.length; }, 0); }
+  function minutes(list) { return Math.round(qCount(list) * 25 / 60 / 5) * 5; }
   function actsOf(sec) { return sec.acts.map(function (id) { return ACT[id]; }); }
 
   /* ---------------- page frame ---------------- */
@@ -204,7 +207,7 @@
     var head = sec === MIX
       ? "<header class='sec-head'>" + img(sec.img, "", "sec-ph") + "<div><p class='sec-k'>All units</p><h1>Mixed review</h1><p class='lede'>Exam-style tasks that combine vocabulary and grammar from Units 1 to 5.</p>"
       : "<header class='sec-head'>" + img(sec.img, "", "sec-ph") + "<div><p class='sec-k'>Unit " + sec.n + "</p><h1>" + esc(sec.title) + "</h1><p class='sec-src'>From " + esc(sec.source.replace(/ \u00b7 /g, ", ")) + "</p>";
-    setPage(head + "<p class='sec-prog'>" + bar(s.done, s.total) + " " + s.done + " of " + s.total + " completed" + (s.acc !== null ? ", " + s.acc + "% correct so far" : "") + "</p></div></header>" +
+    setPage(head + "<p class='sec-time'>" + qCount(list) + " questions, about " + minutes(list) + " minutes of practice</p><p class='sec-prog'>" + bar(s.done, s.total) + " " + s.done + " of " + s.total + " completed" + (s.acc !== null ? ", " + s.acc + "% correct so far" : "") + "</p></div></header>" +
       groups +
       "<nav class='pager' aria-label='Units'>" + (prev ? "<a href='" + sectionHref(prev) + "'>← " + esc(sectionName(prev)) + "</a>" : "<span></span>") + (next ? "<a href='" + sectionHref(next) + "'>" + esc(sectionName(next)) + " →</a>" : "<a href='#/escape'>Escape challenge →</a>") + "</nav>",
       sec === MIX ? "Mixed review" : "Unit " + sec.n, sec === MIX ? "mix" : "u" + sec.n);

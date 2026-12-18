@@ -84,6 +84,8 @@ main { max-width: 1160px; margin: 0 auto; padding: 36px 28px 72px; }
 .ucard-n { position: absolute; left: 14px; bottom: 4px; z-index: 1; font: 800 4.2rem/1 var(--head); color: #fff; letter-spacing: -.04em; }
 .ucard-body { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 18px; flex: 1; }
 .ucard-t { font: 700 1.12rem/1.25 var(--head); color: var(--pine); letter-spacing: -.01em; }
+.ucard-m { font-size: .92rem; color: var(--ink-3); margin-top: -4px; }
+.sec-time { font-weight: 700; color: var(--pine-3); margin-bottom: 8px; }
 .ucard-p { margin-top: auto; display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .bar { flex: 1; display: block; height: 7px; border-radius: 9px; background: #DCE5E0; overflow: hidden; min-width: 60px; }
 .bar i { display: block; height: 100%; background: var(--ok); border-radius: 9px; }
