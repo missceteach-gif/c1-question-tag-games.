@@ -12,7 +12,7 @@ C1X.escape = {
   ],
   rooms: [
   {
-    id: "e-email", n: 1, clock: "22:00", art: "envelope", units: [5, 3],
+    id: "e-email", n: 1, clock: "22:00", units: [5, 3],
     title: "The Email",
     story: "<div class='email'><div class='email-head'><span><b>From:</b> Accounts Team (shared inbox)</span><span><b>To:</b> ALL STAFF</span><span><b>Sent:</b> 21:47</span><span><b>Subject:</b> Merry Christmas. I know what you did.</span></div><p>Dear Mr Bernal,</p><p>In October you told us that the company was “doing brilliantly” and that nobody would be made redundant. You insisted that we should all go the extra mile this Christmas. You even promised to give everyone a pay rise in January.</p><p>I’ve seen the figures. The company has been in the red since the summer. And yet someone has arranged a very generous golden handshake for himself — signed, dated and hidden in a folder called <i>Recipes</i>.</p><p>Tonight you are planning to announce “an exciting new chapter” in your speech. Everyone deserves to know what that new chapter really means.</p><p>You won’t lead us up the garden path again.</p><p><i>— A colleague who can read between the lines</i></p></div>",
     task: "Analyse the email. Your answers will tell you what kind of person sent it.",
@@ -26,7 +26,7 @@ C1X.escape = {
     clue: "The writer has seen the company accounts and believes Mr Bernal was going to announce job cuts tonight. But the email came from a <b>shared</b> inbox. Time to check the personnel files."
   },
   {
-    id: "e-files", n: 2, clock: "22:20", art: "files", units: [1],
+    id: "e-files", n: 2, clock: "22:20", units: [1],
     title: "The Personnel Files",
     story: "<p>In the HR cabinet you find four files, each with a note written by a colleague. Match each suspect with the adjective that best describes them.</p><ul class='files'><li><b>Carmen Vidal · Sales</b> — “Carmen told the CEO to his face that his new logo looked like a damp sock.”</li><li><b>Íñigo Ros · Accounts</b> — “Íñigo checks every spreadsheet three times. He once found a two-cent error in a four-million-euro budget.”</li><li><b>Lola Peña · HR</b> — “When part of the ceiling fell in during the June meeting, Lola simply moved her chair and carried on taking notes.”</li><li><b>Teo Marín · Intern</b> — “Teo answered the CEO’s trick interview question with a joke so clever that he was hired on the spot.”</li></ul>",
     task: "Match each suspect to the right adjective, then decide who fits the profile from Room 1.",
@@ -41,7 +41,7 @@ C1X.escape = {
     clue: "Íñigo fits the profile. But Teo set up the shared Accounts inbox last week, so he knows the password too. Then, in Mr Bernal’s office, you notice something stuck in the shredder…"
   },
   {
-    id: "e-shredder", n: 3, clock: "22:45", art: "shredder", units: [1, 3, 5],
+    id: "e-shredder", n: 3, clock: "22:45", units: [1, 3, 5],
     title: "The Shredded Note",
     story: "<p>Five strips of paper are stuck in Mr Bernal’s shredder. They’re in his handwriting, but one key word on each strip has been torn. Rebuild each word from the word in capitals. <b>Read the first letters of your five answers in order.</b></p>",
     task: "Word formation. The first letter of each answer, in order, spells something important.",
@@ -56,7 +56,7 @@ C1X.escape = {
     clue: "The first letters spell <b>A-T-T-I-C</b>. Mr Bernal wasn’t kidnapped — he planned to hide somewhere with a view of the estuary until everyone had gone home. But who turned off the lights?"
   },
   {
-    id: "e-cctv", n: 4, clock: "23:10", art: "camera", units: [2],
+    id: "e-cctv", n: 4, clock: "23:10", units: [2],
     title: "The CCTV Transcript",
     story: "<p>The security camera in the corridor recorded sound but no picture. Here is the transcript from 21:44 to 21:50. Some words are inaudible — fill them in.</p>",
     task: "Complete the auxiliaries and tags, then work out who has an alibi.",
@@ -72,7 +72,7 @@ C1X.escape = {
     clue: "Carmen and Teo were singing when the email was sent. Íñigo had gone ‘to get ice’ in the utility room, and Lola was upstairs. Time to study the floor plan."
   },
   {
-    id: "e-floorplan", n: 5, clock: "23:30", art: "plan", units: [4],
+    id: "e-floorplan", n: 5, clock: "23:30", units: [4],
     title: "The Floor Plan",
     story: "<p>The building is an old townhouse converted into offices. The security guard describes it — but he doesn’t know the proper names of the rooms.</p>",
     task: "Identify each part of the building. Then decide who had the opportunity to cut the power.",
@@ -87,7 +87,7 @@ C1X.escape = {
     clue: "Íñigo was right next to the fuse box when the lights went out. And someone has pulled the attic ladder up from the inside. It’s almost midnight…"
   },
   {
-    id: "e-final", n: 6, clock: "23:55", art: "clock", units: [1, 3, 4, 5], final: true,
+    id: "e-final", n: 6, clock: "23:55", units: [1, 3, 4, 5], final: true,
     title: "Midnight: The Confrontation",
     story: "<p>You gather everyone in the hall. It’s time to name the saboteur, find the manager and explain what really happened.</p>",
     task: "Make your accusation. Then complete the confession with the correct reporting verbs.",

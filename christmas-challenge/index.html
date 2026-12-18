@@ -4,42 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Great C1 Christmas Challenge</title>
-<meta name="description" content="Five units. One festive mission. Interactive Christmas revision for C1.2 students at EOI Huelva.">
-<meta name="theme-color" content="#1F3B2D">
+<meta name="description" content="Christmas revision of Units 1–5 for C1.2 students at EOI Huelva.">
+<meta name="theme-color" content="#1E3527">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F3B2D'/%3E%3Cpath d='M16 5l2.4 5.6 6 .4-4.6 3.8 1.5 5.9L16 17.4l-5.3 3.3 1.5-5.9L7.6 11l6-.4z' fill='%23DCC08A'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E3527'/%3E%3Cpath d='M16 5l2.4 5.6 6 .4-4.6 3.8 1.5 5.9L16 17.4l-5.3 3.3 1.5-5.9L7.6 11l6-.4z' fill='%23D9B979'/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="#/" aria-label="Home — The Great C1 Christmas Challenge"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-text">The Great C1 <i>Christmas</i> Challenge</span></a>
-    <nav class="nav-areas" aria-label="Learning areas">
-      <a href="#/area/vocab">Vocabulary</a><a href="#/area/grammar">Grammar</a><a href="#/area/uoe">Use of English</a><a href="#/area/reading">Reading &amp; Listening</a><a href="#/area/speaking">Speaking</a><a href="#/escape">Escape</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/" data-k="home">The Great <span class="c1">C1</span> Christmas Challenge</a>
+    <nav class="unav" aria-label="Main">
+      <a href="#/" data-k="home" class="nav-home">Home</a>
+      <span class="nav-units">
+        <a href="#/unit/1" data-k="u1" aria-label="Unit 1"><span class="nl">Unit </span>1</a>
+        <a href="#/unit/2" data-k="u2" aria-label="Unit 2"><span class="nl">Unit </span>2</a>
+        <a href="#/unit/3" data-k="u3" aria-label="Unit 3"><span class="nl">Unit </span>3</a>
+        <a href="#/unit/4" data-k="u4" aria-label="Unit 4"><span class="nl">Unit </span>4</a>
+        <a href="#/unit/5" data-k="u5" aria-label="Unit 5"><span class="nl">Unit </span>5</a>
+      </span>
+      <a href="#/mix" data-k="mix">Mixed</a>
+      <a href="#/escape" data-k="esc">Escape</a>
+      <a href="#/progress" data-k="prog" class="nav-prog">Progress</a>
     </nav>
-    <div class="nav-tools">
-      <button class="btn btn-small btn-ghost" id="nav-back" hidden>← Back</button>
-      <a class="btn btn-small btn-ghost" href="#/" aria-label="Home">⌂ Home</a>
-      <a class="btn btn-small btn-gold" href="#/progress">My progress</a>
-    </div>
   </div>
 </header>
-<main id="main" class="wrap" tabindex="-1">
-  <noscript><p class="box">This website needs JavaScript to run the interactive activities. Please enable it in your browser.</p></noscript>
+<main id="main" tabindex="-1">
+  <noscript><p class="panel">This website needs JavaScript to run the activities.</p></noscript>
 </main>
 <footer class="foot">
-  <p id="save-note">Progress saved automatically in this browser</p>
-  <p>C1.2 · Escuela Oficial de Idiomas de Huelva · Christmas 2026 · Units 1–5</p>
+  <p id="save-note">Your answers are saved in this browser</p>
+  <p>C1.2, Escuela Oficial de Idiomas de Huelva, Christmas 2026. Photos from our class slides.</p>
 </footer>
-<script src="js/art.js"></script>
+<script src="js/data-pics.js"></script>
 <script src="js/data-vocab.js"></script>
 <script src="js/data-grammar.js"></script>
 <script src="js/data-uoe.js"></script>
 <script src="js/data-reading.js"></script>
-<script src="js/data-speaking.js"></script>
 <script src="js/data-escape.js"></script>
 <script src="js/app.js"></script>
 </body>
